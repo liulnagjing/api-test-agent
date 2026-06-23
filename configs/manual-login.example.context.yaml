@@ -1,0 +1,24 @@
+base_url: "https://test.example.com"
+auth:
+  type: "login"
+  # 邮箱 + 验证码登录接口
+  login_path: "/api/v1/login"
+  method: "POST"
+  # 登录响应里 token 的位置，例如 {"data":{"token":"xxx"}} 就写 data.token
+  token_json_path: "data.token"
+  token_header: "Authorization"
+  token_prefix: "Bearer"
+  body:
+    # __ASK__ 表示运行时手动输入
+    email: "__ASK__"
+    code: "__ASK__"
+variables:
+  character_id: "12345"
+  conversation_id: ""
+  idempotency_key: "uuid-auto"
+safety:
+  confirm_write_operations: true
+  mask_sensitive_data: true
+  skip_admin_operations: true
+runner:
+  timeout_seconds: 60

@@ -1,0 +1,13 @@
+[project]
+name = "api-test-agent"
+version = "0.1.0"
+description = "Markdown-driven API test agent with context collection and rule-first analysis."
+requires-python = ">=3.9"
+dependencies = []
+
+[project.scripts]
+api-agent = "api_test_agent.cli:main"
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"

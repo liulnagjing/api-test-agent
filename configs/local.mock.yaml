@@ -1,0 +1,14 @@
+base_url: "http://127.0.0.1:8765"
+auth:
+  type: "bearer_token"
+  token: "mock-token"
+variables:
+  character_id: "12345"
+  conversation_id: "67890"
+  idempotency_key: "uuid-auto"
+safety:
+  confirm_write_operations: true
+  mask_sensitive_data: true
+  skip_admin_operations: true
+runner:
+  timeout_seconds: 5

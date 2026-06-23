@@ -1,0 +1,43 @@
+base_url: "https://test.example.com"
+auth:
+  type: "login"
+  # 登录接口路径，会和 base_url 拼接，例如 https://test.example.com/api/v1/login
+  login_path: "/api/v1/login"
+  method: "POST"
+  # 登录响应里 token 的位置，例如 {"data":{"token":"xxx"}} 就写 data.token
+  token_json_path: "data.token"
+  token_header: "Authorization"
+  token_prefix: "Bearer"
+  body:
+    email: "qa_test@example.com"
+    # __EMAIL_CODE__ 表示运行时自动去邮箱读取验证码
+    code: "__EMAIL_CODE__"
+email_code:
+  type: "imap"
+  # 发送邮箱验证码接口；如果登录接口本身会触发验证码，可以留空
+  request_path: "/api/v1/auth/email/code"
+  request_method: "POST"
+  request_body:
+    email: "qa_test@example.com"
+  host: "imap.example.com"
+  port: 993
+  username: "qa_test@example.com"
+  # 建议使用邮箱 IMAP 授权码，并保持 __ASK__，运行时输入
+  password: "__ASK__"
+  mailbox: "INBOX"
+  subject_keyword: "验证码"
+  sender_keyword: ""
+  code_regex: "\\d{6}"
+  wait_seconds: 60
+  poll_interval_seconds: 5
+  max_messages: 10
+variables:
+  character_id: "12345"
+  conversation_id: ""
+  idempotency_key: "uuid-auto"
+safety:
+  confirm_write_operations: true
+  mask_sensitive_data: true
+  skip_admin_operations: true
+runner:
+  timeout_seconds: 60

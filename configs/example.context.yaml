@@ -1,0 +1,19 @@
+base_url: "https://test.example.com"
+auth:
+  type: "bearer_token"
+  token: "replace-with-token"
+  login_path: ""
+  method: "POST"
+  token_json_path: "data.token"
+  token_header: "Authorization"
+  token_prefix: "Bearer"
+variables:
+  character_id: "12345"
+  conversation_id: ""
+  idempotency_key: "uuid-auto"
+safety:
+  confirm_write_operations: true
+  mask_sensitive_data: true
+  skip_admin_operations: true
+runner:
+  timeout_seconds: 60
